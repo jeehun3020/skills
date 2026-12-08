@@ -35,6 +35,8 @@ def main():
             if not tid:
                 err.append(f"{where} id 없음")
             ids[tid] += 1
+            if not t.get("summary"):
+                warn.append(f"{where} summary(핵심 정리) 없음, PDF에는 빈칸 문장으로 대신 들어감")
             if not t.get("chain"):
                 warn.append(f"{where} chain(앞의 문제→이 도구→남는 한계) 없음")
             for tr in t.get("training_set", []):

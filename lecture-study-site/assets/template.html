@@ -205,6 +205,7 @@ function openTopic(i){
   if (u.mindmap) h += `<details style="margin-top:10px"><summary>이 단원 마인드맵 보기</summary><figure><img src="${img(u.mindmap)}" alt="${esc(u.name)} 마인드맵" loading="lazy"></figure></details>`;
   h += `</section>`;
   if (t.chain) h += `<section class="card"><p class="sec">흐름</p><div class="chain"><div><span class="lb">앞의 문제</span>${fmt(t.chain.before)}</div><div><span class="lb">이 도구</span>${fmt(t.chain.tool)}</div><div><span class="lb">남는 한계</span>${fmt(t.chain.limit)}</div></div></section>`;
+  if (t.summary && t.summary.length) h += `<section class="card"><p class="sec">핵심 정리</p><ul style="margin:0;padding-left:20px">${t.summary.map(x => `<li style="margin:4px 0">${fmt(x).replace(/\{\{(.+?)\}\}/g, (m, a) => `<b>${a.split('|')[0]}</b>`)}</li>`).join('')}</ul></section>`;
   if (t.training_set && t.training_set.length) {
     h += `<section class="card" id="train"><p class="sec">training_set · 개념 빈칸</p>`;
     let last = null;
