@@ -45,7 +45,7 @@
 
 ## test_set 유형
 
-공통 필드: `q`(문제), `explain`(해설), `difficulty`(1~3), `code`(코드 블록, 선택), `figure`(이미지 경로, 선택)
+공통 필드: `q`(문제), `explain`(해설), `difficulty`(1~3), `code`(코드 블록, 선택), `figure`(이미지 경로, 선택), `source`(선택: `"예시문항"` 또는 `"예시 변형"`, 문제 위에 배지로 표시)
 
 ```json
 {"type":"mcq","q":"다음 중 옳지 **않은** 것은?","choices":["...","...","...","..."],"answer":2,"explain":"...","difficulty":2}

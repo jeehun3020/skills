@@ -20,7 +20,7 @@ def main():
     d = json.loads(Path(a.data).read_text(encoding="utf-8"))
     err, warn = [], []
     ids = Counter()
-    mcq_pos, types, diffs = Counter(), Counter(), Counter()
+    mcq_pos, types, diffs, sources = Counter(), Counter(), Counter(), Counter()
 
     if not d.get("title"):
         err.append("title 없음")
@@ -51,6 +51,8 @@ def main():
                 w = f"{where} #{i+1}"
                 ty = it.get("type")
                 types[ty] += 1
+                if it.get("source"):
+                    sources[it["source"]] += 1
                 if ty not in TYPES:
                     err.append(f"{w} 알 수 없는 type {ty}")
                     continue
@@ -111,7 +113,7 @@ def main():
         if top > 0.4:
             warn.append(f"객관식 정답 위치가 한쪽에 몰림 {dict(mcq_pos)}")
 
-    print("문제 유형:", dict(types), "| 난이도:", dict(sorted(diffs.items())))
+    print("문제 유형:", dict(types), "| 난이도:", dict(sorted(diffs.items())), "| 출처:", dict(sources) or "-")
     for w in warn:
         print("WARN", w)
     for e in err:

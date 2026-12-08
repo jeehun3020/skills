@@ -239,7 +239,7 @@ function renderQ(){
   const q = g ? g.q : it.q;
   const label = {mcq:'객관식', ox:'O / X', short:'단답', numeric:'계산', essay:'서술형'}[it.type] || it.type;
   const diff = it.difficulty ? '★'.repeat(it.difficulty) : '';
-  h += `<div class="qhead"><span class="badge">${label}</span>${diff ? `<span class="badge ${it.difficulty >= 3 ? 'hot' : ''}">${diff}</span>` : ''}</div>`;
+  h += `<div class="qhead"><span><span class="badge">${label}</span>${it.source ? ` <span class="badge hot">${esc(it.source)}</span>` : ''}</span>${diff ? `<span class="badge ${it.difficulty >= 3 ? 'hot' : ''}">${diff}</span>` : ''}</div>`;
   h += `<p class="q">${fmt(q)}</p>`;
   if (it.code) h += `<pre>${esc(it.code)}</pre>`;
   if (it.figure) h += `<figure><img src="${img(it.figure)}" alt="문제 그림"></figure>`;
@@ -323,7 +323,7 @@ function buildPrint(){
       t.test_set.forEach(it => {
         n++;
         const g = it.type === 'numeric' ? genNumeric(it, true) : null;
-        h += `<div class="pi"><b>${n}.</b> ${fmt(g ? g.q : it.q)}${it.code ? `<pre>${esc(it.code)}</pre>` : ''}`;
+        h += `<div class="pi"><b>${n}.</b> ${it.source ? `[${esc(it.source)}] ` : ''}${fmt(g ? g.q : it.q)}${it.code ? `<pre>${esc(it.code)}</pre>` : ''}`;
         if (it.type === 'mcq') h += '<br>' + it.choices.map((c, j) => `${CIRC[j]} ${fmt(c)}`).join('<br>');
         if (it.type === 'ox') h += ' ( O / X )';
         if (it.type === 'essay') h += '<div class="space"></div>';
